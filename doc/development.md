@@ -365,6 +365,64 @@ review harness.
 Configuring **Match the canonical change record** as a GitHub required
 check is a separate repository settings action.
 
+### Ada Style check
+
+The [Ada Style workflow](../.github/workflows/ada-style.yml) runs on every
+PR. It checks the PR head against its merge base with the target branch
+and reports only introduced findings. Every PR needs this check to pass.
+
+Run the same check locally before submitting Ada changes. Use the workflow's
+`python:3.13-trixie` image. The `arca-dev:trixie` build image lacks
+`python3-venv`.
+
+From the root of your Arca clone or worktree, add any new Ada files to the
+index and fetch the target branch on the host. For a PR targeting `main`, run
+
+```sh
+git_dir=$(git rev-parse --path-format=absolute --git-common-dir) &&
+    git fetch origin &&
+    docker run --rm -it --platform linux/amd64 \
+        --user "$(id -u):$(id -g)" --env HOME=/tmp \
+        --mount "type=bind,source=$PWD,target=/work" --workdir /work \
+        --mount "type=bind,source=$git_dir,target=$git_dir" \
+        python:3.13-trixie bash
+```
+
+In the container, set up the checker once in the ignored `.ada-style/`
+directory. Read the full checker commit from the **Check out Ada Style**
+step in the workflow.
+
+```sh
+git clone https://github.com/abuild-project/ada-style.git .ada-style
+ada_style_revision=COMMIT_FROM_WORKFLOW
+git -C .ada-style checkout --detach "$ada_style_revision"
+python3 -m venv .ada-style/.venv
+.ada-style/.venv/bin/python -m pip install --no-deps \
+    --only-binary=:all: --require-hashes \
+    -r .ada-style/scripts/ada-style-requirements.txt
+```
+
+Run the checker from the project root in the container. Use the remote
+tracking branch for the PR target.
+
+```sh
+base=$(git merge-base HEAD origin/main) &&
+    .ada-style/.venv/bin/python .ada-style/scripts/check_ada_style.py \
+        --profile ada-style.toml --base "$base"
+```
+
+If Ada Style is unreachable locally, disclose that in the handoff and
+rely on the hosted check. Fix introduced findings. If the checker
+misreports a finding or its fix makes the code harder to read, correct
+the checker and update the commit pin or disable the rule in
+`ada-style.toml`. Explain the decision in the change record.
+
+To update Ada Style, verify the release against its commit and update
+the pin in the workflow. In an existing `.ada-style/` clone, fetch the new
+revision before checking it out. Install its hash-pinned requirements in a
+fresh virtual environment and rerun the check. Document the verification
+and any rule changes in the change record.
+
 ### Copilot review and follow-up
 
 Within the authorized review stage, request actual Copilot code review after

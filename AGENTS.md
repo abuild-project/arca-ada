@@ -49,6 +49,17 @@ with [CONTRIBUTING.md](CONTRIBUTING.md); the same rules apply to them.
   `docker/dev/run` (Debian Trixie). Host compilers do not substitute for it.
   Documented launcher and host-integration checks run on their intended host.
 - Run `make -j8 <one target> NUM_CPUS=8`, one target per invocation.
+- Run [Ada Style](doc/development.md#ada-style-check) before submitting a
+  PR that changes Ada files. Use the checker pinned in
+  `.github/workflows/ada-style.yml`, the profile `ada-style.toml` and
+  the merge base with the target branch as `--base`. Add new Ada files to
+  the index first so the check can report their new findings.
+- Every PR needs a green `Ada Style` check. If Ada Style is unreachable from
+  the working environment, disclose that in the handoff and rely on the
+  hosted check.
+- Fix new findings. If a finding is incorrect or its fix makes the code
+  harder to read, correct Ada Style and update the pin or disable the
+  rule in `ada-style.toml`. Explain the decision in the change record.
 - Format tests use independent decoders and external readers. Never import
   production layout constants into a test oracle.
 - Every new or changed check must be able to fail for the right reason. Show

@@ -4,6 +4,7 @@ Entries are ordered by topic filename.
 
 | Plan | Status |
 | --- | --- |
+| [Ada Style check](ada-style-check.md) | In progress |
 | [Agent contribution workflow](agent-workflow.md) | Implemented; validation through 2026-11-11 recorded |
 | [Ahven unit tests](ahven-unit-tests.md) | Accepted in `6f1514a` (PR #5) |
 | [Library API and metadata contracts](api-hardening.md) | Accepted in `089b32b` (PR #12) |

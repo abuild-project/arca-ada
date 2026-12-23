@@ -23,10 +23,10 @@ lists published tags and artifacts.
   coverage, normal checks and the dedicated cross-UID staging step. An
   anonymous HTTPS clone at the new URL passed rootless AMD64 Trixie coverage
   and checks in separate invocations.
-- After transfer, the [recorded protection policy](repository-protection.json)
-  remains effective: changes to `main` require a pull request, the strict
-  GitHub Actions `trixie` check and resolved conversations. Administrators are
-  subject to the rule; force pushes and branch deletion remain blocked.
+- The [recorded protection policy](repository-protection.json) for `main`
+  requires a pull request, the strict GitHub Actions checks `trixie` and
+  `Ada Style`, and resolved conversations. The rule applies to administrators
+  and blocks force pushes and branch deletion.
   GitHub Actions and private vulnerability reporting are enabled. The root
   [security policy](../SECURITY.md) describes the reporting channel.
 - Repository-level secret-scanning alerts, push protection and Dependabot
