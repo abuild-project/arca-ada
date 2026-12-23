@@ -25,10 +25,8 @@ lists published tags and artifacts.
   and checks in separate invocations.
 - The [recorded protection policy](repository-protection.json) for `main`
   requires a pull request, the strict GitHub Actions checks `trixie` and
-  `Ada Style`, and resolved conversations. The current GitHub rule requires
-  `trixie`. Adding `Ada Style` to the live rule requires separate authorization
-  after the workflow merges. The rule applies to administrators and blocks
-  force pushes and branch deletion.
+  `Ada Style`, and resolved conversations. The rule applies to administrators
+  and blocks force pushes and branch deletion.
   GitHub Actions and private vulnerability reporting are enabled. The root
   [security policy](../SECURITY.md) describes the reporting channel.
 - Repository-level secret-scanning alerts, push protection and Dependabot

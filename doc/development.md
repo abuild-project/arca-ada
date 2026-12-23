@@ -375,14 +375,16 @@ Run the same check locally before submitting Ada changes. Use the workflow's
 `python:3.13-trixie` image. The `arca-dev:trixie` build image lacks
 `python3-venv`.
 
-From the root of your Arca clone, add any new Ada files to the index and
-fetch the target branch on the host. For a PR targeting `main`, run
+From the root of your Arca clone or worktree, add any new Ada files to the
+index and fetch the target branch on the host. For a PR targeting `main`, run
 
 ```sh
-git fetch origin &&
+git_dir=$(git rev-parse --path-format=absolute --git-common-dir) &&
+    git fetch origin &&
     docker run --rm -it --platform linux/amd64 \
         --user "$(id -u):$(id -g)" --env HOME=/tmp \
         --mount "type=bind,source=$PWD,target=/work" --workdir /work \
+        --mount "type=bind,source=$git_dir,target=$git_dir" \
         python:3.13-trixie bash
 ```
 
