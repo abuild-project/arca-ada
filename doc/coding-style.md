@@ -119,10 +119,12 @@ declaration/comment pairs and final newlines. In PR comparisons it checks
 blank lines between eligible control blocks and before `declare` after a
 block. Compact parameter and argument lists remain allowed.
 
-Review the meaning of contract comments, logical phase boundaries and
-appropriate dependencies before submitting a PR. Include tests, examples,
-documentation and generated-file hygiene in the review. GNAT's optional
-obsolescence warnings do not flag ASCII usage.
+Neither compiler checks nor Ada Style prove meaningful comments, useful
+phase separation or appropriate dependencies.
+Review these rules explicitly before submitting a
+PR, including tests/examples, documentation and generated-file hygiene.
+Warning-free compilation alone does not establish absence of obsolescent
+features; GNAT's optional obsolescence warnings do not flag ASCII usage.
 
 ## Other source languages
 

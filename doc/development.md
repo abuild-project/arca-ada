@@ -371,10 +371,24 @@ The [Ada Style workflow](../.github/workflows/ada-style.yml) runs on every
 PR. It checks the PR head against its merge base with the target branch
 and reports only introduced findings. Every PR needs this check to pass.
 
-Run the same check locally before submitting Ada changes. From the project
-root in a Debian Trixie environment with Git and Python 3.13 with venv,
-clone Ada Style into the ignored `.ada-style/` directory. Read the full
-checker commit from the **Check out Ada Style** step in the workflow.
+Run the same check locally before submitting Ada changes. Use the workflow's
+`python:3.13-trixie` image. The `arca-dev:trixie` build image lacks
+`python3-venv`.
+
+From the root of your Arca clone, add any new Ada files to the index and
+fetch the target branch on the host. For a PR targeting `main`, run
+
+```sh
+git fetch origin &&
+    docker run --rm -it --platform linux/amd64 \
+        --user "$(id -u):$(id -g)" --env HOME=/tmp \
+        --mount "type=bind,source=$PWD,target=/work" --workdir /work \
+        python:3.13-trixie bash
+```
+
+In the container, set up the checker once in the ignored `.ada-style/`
+directory. Read the full checker commit from the **Check out Ada Style**
+step in the workflow.
 
 ```sh
 git clone https://github.com/abuild-project/ada-style.git .ada-style
@@ -386,12 +400,11 @@ python3 -m venv .ada-style/.venv
     -r .ada-style/scripts/ada-style-requirements.txt
 ```
 
-Add new Ada files to the index first. For a PR targeting `main`, fetch the
-target and run the checker from the project root.
+Run the checker from the project root in the container. Use the remote
+tracking branch for the PR target.
 
 ```sh
-git fetch origin &&
-    base=$(git merge-base HEAD origin/main) &&
+base=$(git merge-base HEAD origin/main) &&
     .ada-style/.venv/bin/python .ada-style/scripts/check_ada_style.py \
         --profile ada-style.toml --base "$base"
 ```
