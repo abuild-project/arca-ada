@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+source_dirs = ["src", "cli/src", "tests", "examples"]
+rules = [
+    "with-layout",
+    "profile-opening",
+    "body-is",
+    "package-is",
+    "arrow-alignment",
+    "colon-alignment",
+    "control-block-gap",
+    "declare-block-gap",
+    "subprogram-separator",
+    "contract-comment",
+    "contract-comment-gap",
+    "final-newline",
+]
+package_is_allows_multiline_aspects = true
+separator_widths = [70, 73]

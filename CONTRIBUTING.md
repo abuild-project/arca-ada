@@ -3,6 +3,7 @@
 Read the [development guide](doc/development.md) and
 [licensing policy](doc/licensing.md) before contributing. The
 [coding-style guide](doc/coding-style.md) applies to every maintained Ada unit.
+Follow the [Ada Style check](doc/development.md#ada-style-check) for PRs.
 Report vulnerabilities through [SECURITY.md](SECURITY.md) using its private
 GitHub reporting channel. Keep vulnerability details out of public issues.
 

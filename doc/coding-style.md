@@ -109,11 +109,20 @@ the expected GNAT style diagnostic. Forced compilation prevents stale objects
 from satisfying this control. The original checkout is never modified.
 CI uses the same Docker wrapper and Make targets.
 
-Compiler checks do not prove meaningful comments, useful phase separation or
-appropriate dependencies. Review these rules explicitly before submitting a
-PR, including tests/examples, documentation and generated-file hygiene.
-Warning-free compilation alone does not establish absence of obsolescent
-features; GNAT's optional obsolescence warnings do not flag ASCII usage.
+The [Ada Style check](development.md#ada-style-check) reports introduced
+findings in tracked Ada sources for the library, CLI, tests and examples.
+It checks `with` clauses, multiline profile openings, placement of `is` in
+subprogram bodies and package declarations and bodies, and alignment of
+named associations and declaration colons. It also checks package-level
+subprogram separators, adjacent contract comments, blank lines after
+declaration/comment pairs and final newlines. In PR comparisons it checks
+blank lines between eligible control blocks and before `declare` after a
+block. Compact parameter and argument lists remain allowed.
+
+Review the meaning of contract comments, logical phase boundaries and
+appropriate dependencies before submitting a PR. Include tests, examples,
+documentation and generated-file hygiene in the review. GNAT's optional
+obsolescence warnings do not flag ASCII usage.
 
 ## Other source languages
 
